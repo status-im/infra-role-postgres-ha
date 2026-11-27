@@ -9,12 +9,12 @@
   args:
     chdir: '{{ postgres_ha_service_path }}'
   command: >
-    docker-compose 
+    docker compose
         -f {{ postgres_ha_compose_file }}
       run --rm
         -e PGPASSWORD={{ postgres_ha_replica_pass }}
         --name={{ postgres_ha_service_name }}-init
-        -- db 
+        -- db
       pg_basebackup
         --host={{ postgres_ha_replica_host }}
         --port={{ postgres_ha_replica_port }}
