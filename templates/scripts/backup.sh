@@ -5,7 +5,7 @@ BKP_DIR="{{ postgres_ha_cont_backup_vol }}"
 DATABASES=(
   "{{ postgres_ha_db_name }}"
 {% for db in postgres_ha_databases %}
-  "{{ db.get("name", db.user) }}"
+  "{{ db.get("name", db.get("user")) }}"
 {% endfor %}
 )
 for DB in "${DATABASES[@]}"; do
